@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(30, 64, 175, 0.1), transparent 34%),
+    radial-gradient(circle at 86% 10%, rgba(212, 160, 23, 0.13), transparent 26%),
+    linear-gradient(180deg, #fbfcff 0%, #f8f9fa 65%, #f6f8fb 100%);
+  background-attachment: fixed;
+  color: #0a1628;
+}
+
+::selection {
+  background: rgba(30, 64, 175, 0.18);
+}
+
+.paper-overlay {
+  position: relative;
+}
+
+.paper-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/paper-texture.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  pointer-events: none;
+}
