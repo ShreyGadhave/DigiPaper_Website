@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { CategoryFilter } from '@/components/CategoryFilter';
 import { ProductCard } from '@/components/ProductCard';
@@ -31,7 +31,15 @@ export function ProductsCatalogue() {
         </div>
       </AnimatePresence>
 
-      {!products.length ? <p className="mt-8 text-sm text-muted">No products found in this category.</p> : null}
+      {!products.length ? (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="mt-8 text-sm text-muted"
+        >
+          No products found in this category.
+        </motion.p>
+      ) : null}
       <p className="mt-10 text-sm text-muted">
         Showing {products.length} of {catalogue.length} products.
       </p>
