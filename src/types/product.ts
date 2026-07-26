@@ -4,4 +4,5 @@ export type Product = {
   category: string;
   specs: string;
   description: string;
+  image?: string;
 };
